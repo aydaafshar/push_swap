@@ -28,6 +28,8 @@ long	ft_atol(const char *str)
 	while (ft_isdigit(*str))
 	{
 		res = res * 10 + *str - '0';
+		if (res > (LONG_MAX - (*str - '0')) / 10)
+			return (long)INT_MAX + 1; 
 		str++;
 	}
 	return (res * sign);
