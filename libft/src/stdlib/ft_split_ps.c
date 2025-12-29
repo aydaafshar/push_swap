@@ -12,71 +12,87 @@
 
 #include "../../include/libft.h"
 
-static int	count_words(char *s, char c)
+static size_t	count_words(const char *s, char c)
 {
-	int		count;
-	bool	inside_word;
+	size_t	i;
+	size_t	count;
 
+	i = 0;
 	count = 0;
-	while (*s)
+	while (s[i])
 	{
-		inside_word = false;
-		while (*s == c)
-			++s;
-		while (*s != c && *s)
-		{
-			if (!inside_word)
-			{
-				++count;
-				inside_word = true;
-			}
-			++s;
-		}
+		while (s[i] == c)
+			i++;
+		if (s[i])
+			count++;
+		while (s[i] && s[i] != c)
+			i++;
 	}
 	return (count);
 }
 
-static char	*get_next_word(char *s, char c)
+static char	*get_word(const char *s, char c, size_t *i)
 {
-	static int	cursor = 0;
-	char		*next_word;
-	int			len;
-	int			i;
+	size_t	start;
+	size_t	len;
+	char	*word;
 
+	while (s[*i] == c)
+		(*i)++;
+	start = *i;
 	len = 0;
-	i = 0;
-	while (s[cursor] == c)
-		++cursor;
-	while ((s[cursor + len] != c) && s[cursor + len])
-		++len;
-	next_word = malloc((size_t)len * sizeof(char) + 1);
-	if (!next_word)
+	while (s[*i] && s[*i] != c)
+	{
+		(*i)++;
+		len++;
+	}
+	word = malloc(len + 1);
+	if (!word)
 		return (NULL);
-	while ((s[cursor] != c) && s[cursor])
-		next_word[i++] = s[cursor++];
-	next_word[i] = '\0';
-	return (next_word);
+	word[len] = '\0';
+	while (len--)
+		word[len] = s[start + len];
+	return (word);
 }
 
-char	**ft_split_ps(char *s, char c)
+static void	free_split(char **arr, size_t filled)
 {
-	int		wc;
-	char	**res;
-	int		i;
+	size_t	i;
 
+	i = 0;
+	while (i < filled)
+		free(arr[i++]);
+	free(arr);
+}
+
+char   **ft_split_ps(char *s, char c)
+{
+	char	**res;
+	size_t	wc;
+	size_t	i;
+	size_t	k;
+
+	if (!s)
+		return (NULL);
 	wc = count_words(s, c);
-	if (wc < 1)
-		exit(1);
 	res = malloc(sizeof(char *) * (wc + 2));
 	if (!res)
 		return (NULL);
-	res[0] = malloc(sizeof(char));
+
+	res[0] = malloc(1);
 	if (!res[0])
-		return (NULL);
-	res[0][0] = '\0';
-	i = 1;
-	while (i <= wc)
-		res[i++] = get_next_word(s, c);
-	res[i] = NULL;
+		return (free(res), NULL);
+	res[0][0] = '\0';      
+
+	i = 0;
+	k = 1;
+	while (k <= wc)
+	{
+		res[k] = get_word(s, c, &i);
+		if (!res[k])
+			return (free_split(res, k), NULL);
+		k++;
+	}
+	res[k] = NULL;
 	return (res);
 }

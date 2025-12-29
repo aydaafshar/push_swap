@@ -107,7 +107,7 @@ int	stack_initialize(int argc, char **argv, t_stack **a)
 		arr = ft_split_ps(argv[1], ' ');
 		if (arr == NULL)
 			stack_error(a, NULL);
-		ret = stack_check(a, arr);
+		ret = stack_check(a, arr + 1);
 	}
 	else if (argc > 2)
 		ret = stack_check(a, argv + 1);
