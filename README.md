@@ -89,3 +89,7 @@ nums=$(seq -10000 10000|shuf -n  [count])
 - [Stack Data Structure](https://en.wikipedia.org/wiki/Stack_(abstract_data_type))
 - [Push Swap Tutorial by Ayoub](https://medium.com/@ayogun/push-swap-c1f5d2d41e97)
 
+### AI Usage
+
+AI was used to explain the sorting algorithms (particularly radix sort) and to provide guidance on basic usage and implementation strategies for the push_swap project.
+
